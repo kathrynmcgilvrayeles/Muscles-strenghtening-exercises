@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bone Health — Moderate Muscle-Strengthening Exercise Tabs</title>
+<style>
+  :root{
+    --navy:#1f2a52;
+    --pink:#e72582;
+    --aqua:#00bec7;
+    --panel:#ffffff;
+    --muted:#64748b;
+    --bg:#f6f7fb;
+    --bord:#e2e8f0;
+    --shadow:0 16px 32px rgba(16,24,40,.12);
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#0f172a;
+    font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:20px;}
+  .card{background:var(--panel);border:1px solid var(--bord);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;}
+  .sub{margin:16px 18px;color:var(--muted);font-size:.95rem;}
+  .tabs{display:flex;gap:14px;padding:12px 18px 2px;flex-wrap:wrap;}
+  .tab-btn{
+    min-width:150px;
+    padding:14px 24px;
+    border-radius:45px;
+    border:2px solid var(--bord);
+    background:var(--aqua);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-weight:700;
+    font-size:1rem;
+    transition:.2s;
+    box-shadow:0 4px 10px rgba(2,8,23,.06);
+  }
+  .tab-btn[aria-selected="true"]{background:var(--pink);color:#fff;}
+  .panel{display:none;padding:12px 18px 22px;border-top:1px dashed var(--bord);}
+  .panel.active{display:block;}
+  .video-ph{background:linear-gradient(135deg,#f4f7fb,#eaf5fb);border:2px dashed #c9d6e3;border-radius:16px;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <p class="sub">Select the tab to view each activity.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-squat" id="tab-squat">Supported Squats</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-counter" id="tab-counter">Counter Push-Ups</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-band" id="tab-band">Band Rows</button>
+      </div>
+
+      <section id="panel-squat" class="panel active" role="tabpanel" aria-labelledby="tab-squat">
+        <h2>Supported Squats</h2>
+        <p><strong>What it is:</strong> A lower-body strengthening exercise using a chair or rail for balance.</p>
+        <p><strong>How to do it:</strong> Stand with feet shoulder-width and lightly hold a support. Bend knees and hips to lower into a half-squat, then stand tall again. Repeat 8–12 times.</p>
+        <div class="video-ph">Video Placeholder</div>
+      </section>
+
+      <section id="panel-counter" class="panel" role="tabpanel" aria-labelledby="tab-counter">
+        <h2>Counter Push-Ups</h2>
+        <p><strong>What it is:</strong> A moderate version of push-ups using a kitchen counter or sturdy surface.</p>
+        <p><strong>How to do it:</strong> Place hands on the edge of a counter at shoulder width. Step back slightly, keeping body straight. Bend elbows to lower chest toward counter, then push back up. Aim for 8–12 repetitions.</p>
+        <div class="video-ph">Video Placeholder</div>
+      </section>
+
+      <section id="panel-band" class="panel" role="tabpanel" aria-labelledby="tab-band">
+        <h2>Band Rows</h2>
+        <p><strong>What it is:</strong> A strength exercise for the back and arms using a resistance band.</p>
+        <p><strong>How to do it:</strong> Anchor the band around a doorknob or rail. Hold handles with arms extended, then pull elbows back, squeezing shoulder blades together. Slowly return to start. Repeat 8–12 times.</p>
+        <div class="video-ph">Video Placeholder</div>
+      </section>
+    </div>
+  </div>
+
+<script>
+  const tabs = document.querySelectorAll('[role="tab"]');
+  const panels = document.querySelectorAll('[role="tabpanel"]');
+
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.setAttribute('aria-selected','false'));
+      panels.forEach(p=>p.classList.remove('active'));
+      tab.setAttribute('aria-selected','true');
+      document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
